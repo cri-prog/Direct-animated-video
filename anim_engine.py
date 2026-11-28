@@ -175,6 +175,7 @@ class Video:
         self.post = True
         self.motion_blur = 0.35
         self.bloom_strength = 0.85
+        self.bloom_threshold = 185
         self.vignette_strength = 0.3
 
     def add(self, duration_s, draw_fn):
@@ -206,7 +207,8 @@ class Video:
                     arr = np.asarray(img.convert("RGB"))
                     if self.post:
                         if self.bloom_strength > 0:
-                            arr = bloom(arr, strength=self.bloom_strength)
+                            arr = bloom(arr, threshold=self.bloom_threshold,
+                                        strength=self.bloom_strength)
                         arr = color_grade(arr)
                         arr = vignette(arr, self.vignette_strength)
                     if prev is not None and self.motion_blur > 0:
